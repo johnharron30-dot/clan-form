@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Form</title>
+    <!-- Load html2canvas library to take the screenshot -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .form-wrapper {
+            background-color: white;
+            width: 100%;
+            max-width: 700px;
+            padding: 40px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            border-radius: 8px;
+        }
+
+        h1 {
+            color: #202124;
+            font-size: 24px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 20px;
+        }
+
+        .question-block {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #3c4043;
+            font-size: 16px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        /* Custom Checkbox/Agreement Styling */
+        .agreement-box {
+            background-color: #f8f9fa;
+            border: 1px solid #dadce0;
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+            background-color: white;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #4285f4;
+            box-shadow: 0 0 0 1px #4285f4;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-top: 5px;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-weight: normal;
+        }
+
+        .radio-label input {
+            margin-right: 8px;
+            width: 18px;
+            height: 18px;
+        }
+
+        button.submit-btn {
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.2s;
+        }
+
+        button.submit-btn:hover {
+            background-color: #1558b0;
+        }
+
+        /* Success Message (Hidden by default) */
+        #success-msg {
+            display: none;
+            text-align: center;
+            color: green;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- The ID "form-capture" is what we will take a picture of -->
+    <div class="form-wrapper" id="form-capture">
+        <h1>Clan Application Form</h1>
+
+        <form id="appForm">
+            <!-- Question 1 -->
+            <div class="question-block">
+                <label>Date of join:</label>
+                <input type="date" name="date_join" required>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question-block">
+                <label>Name:</label>
+                <input type="text" name="name" placeholder="Your Real Name" required>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question-block">
+                <label>IGN (In Game Name):</label>
+                <input type="text" name="ign" placeholder="Your In-Game Username" required>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question-block">
+                <label>UID:</label>
+                <input type="text" name="uid" placeholder="Your User ID" required>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="question-block">
+                <label>Age:</label>
+                <input type="number" name="age" placeholder="Your Age" required>
+            </div>
+
+            <!-- Question 6 -->
+            <div class="question-block">
+                <label>Birthday:</label>
+                <input type="date" name="birthday" required>
+            </div>
+
+            <!-- Question 7 -->
+            <div class="question-block">
+                <label>Rank (Current):</label>
+                <input type="text" name="rank" placeholder="e.g. Colonel, General" required>
+            </div>
+
+            <!-- Question 8 -->
+            <div class="question-block">
+                <label>Main Gun Role:</label>
+                <input type="text" name="main_gun" placeholder="e.g. Assault, Sniper" required>
+            </div>
+
+            <!-- Question 9 -->
+            <div class="question-block">
+                <label>Last Clan:</label>
+                <input type="text" name="last_clan" placeholder="Previous Clan Name" required>
+            </div>
+
+            <!-- Question 10 -->
+            <div class="question-block">
+                <label>Reason for Leaving:</label>
+                <textarea name="reason_leaving" required></textarea>
+            </div>
+
+            <!-- Question 11 -->
+            <div class="question-block">
+                <label>Reason to Join:</label>
+                <textarea name="reason_join" required></textarea>
+            </div>
+
+            <!-- Agreement 1 -->
+            <div class="question-block agreement-box">
+                <label>I 𝗮𝗴𝗿𝗲𝗲 𝘁𝗼 𝗳𝗼𝗹𝗹𝗼𝘄 𝗰𝗹𝗮𝗻 𝗿𝘂𝗹𝗲𝘀 𝗮𝗻𝗱 𝗽𝗮𝗿𝘁𝗶𝗰𝗶𝗽𝗮𝘁𝗲 𝗶𝗻 𝘁𝗲𝗮𝗺 𝗮𝗰𝘁𝗶𝘃𝗶𝘁𝗶𝗲𝘀:</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="agreement_1" value="Yes" required> Yes
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="agreement_1" value="No"> No
+                    </label>
+                </div>
+            </div>
+
+            <!-- Agreement 2 -->
+            <div class="question-block agreement-box" style="margin-top: 20px;">
+                <label>I 𝘂𝗻𝗱𝗲𝗿𝘀𝘁𝗮𝗻𝗱 𝘁𝗵𝗮𝘁 𝗰𝗼𝗺𝗺𝘂𝗻𝗶𝗰𝗮𝘁𝗶𝗼𝗻 𝗮𝗻𝗱 𝘁𝗲𝗮𝗺𝘄𝗼𝗿𝗸 𝗮𝗿𝗲 𝗿𝗲𝗾𝘂𝗶𝗿𝗲𝗱:</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="agreement_2" value="Yes" required> Yes
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="agreement_2" value="No"> No
+                    </label>
+                </div>
+            </div>
+
+        </form>
+    </div>
+
+    <div style="text-align: center; max-width: 700px;">
+        <button class="submit-btn" onclick="submitForm()">Submit & Download Copy</button>
+        <div id="success-msg">
+            <h3>Form Submitted!</h3>
+            <p>A JPEG copy of your answers has been downloaded.</p>
+        </div>
+    </div>
+
+    <script>
+        function submitForm() {
+            const form = document.getElementById('appForm');
+            
+            // Simple validation check
+            if(!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const elementToCapture = document.getElementById('form-capture');
+
+            // Use html2canvas to take a picture of the specific div
+            html2canvas(elementToCapture, {
+                scale: 2, // Higher scale for better quality
+                useCORS: true
+            }).then(canvas => {
+                // Convert canvas to image link
+                const imageLink = document.createElement('a');
+                // Name the file based on IGN (if provided) or generic
+                const ign = document.querySelector('input[name="ign"]').value || 'Form';
+                imageLink.download = `Application_${ign}.jpg`;
+                
+                // Convert to JPEG
+                imageLink.href = canvas.toDataURL("image/jpeg", 0.9);
+                imageLink.click();
+
+                // Show success message
+                document.getElementById('success-msg').style.display = 'block';
+            });
+        }
+    </script>
+
+</body>
+</html>
